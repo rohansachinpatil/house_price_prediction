@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Price Predictor</title>
+    <!-- Use Bootstrap CSS for quick, responsive, modern styling -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 800px;
+            margin-top: 50px;
+            margin-bottom: 50px;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+        .btn-predict {
+            width: 100%;
+            padding: 10px;
+            font-size: 1.2rem;
+        }
+        .prediction-result {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1 class="text-center mb-4">🏠 House Price Predictor</h1>
+    <p class="text-center text-muted">Enter the properties of the house to estimate its market price.</p>
+
+    <!-- The form points to our /predict POST endpoint -->
+    <form action="/predict" method="post">
+        
+        <div class="row m-2">
+            <div class="col-md-6 mb-3">
+                <label for="GrLivArea" class="form-label">Above Grade Living Area (sq ft)</label>
+                <input type="number" class="form-control" id="GrLivArea" name="GrLivArea" placeholder="e.g. 1500" required>
+            </div>
+            
+            <div class="col-md-6 mb-3">
+                <label for="TotalBsmtSF" class="form-label">Total Basement Area (sq ft)</label>
+                <input type="number" class="form-control" id="TotalBsmtSF" name="TotalBsmtSF" placeholder="e.g. 850" required>
+            </div>
+        </div>
+
+        <div class="row m-2">
+            <div class="col-md-6 mb-3">
+                <label for="GarageArea" class="form-label">Garage Area (sq ft)</label>
+                <input type="number" class="form-control" id="GarageArea" name="GarageArea" placeholder="e.g. 400" required>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label for="YearBuilt" class="form-label">Year Built</label>
+                <input type="number" class="form-control" id="YearBuilt" name="YearBuilt" placeholder="e.g. 2005" required>
+            </div>
+        </div>
+
+        <div class="row m-2">
+            <div class="col-md-6 mb-3">
+                <label for="OverallQual" class="form-label">Overall Material/Finish Quality (1-10)</label>
+                <input type="number" class="form-control" id="OverallQual" name="OverallQual" min="1" max="10" placeholder="e.g. 7" required>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label for="LotFrontage" class="form-label">Linear feet of street connected to property</label>
+                <input type="number" class="form-control" id="LotFrontage" name="LotFrontage" placeholder="e.g. 60 (optional)">
+            </div>
+        </div>
+
+        <h4 class="mt-4 mb-3">Categorical Features</h4>
+        <div class="row m-2">
+            <div class="col-md-4 mb-3">
+                <label for="Neighborhood" class="form-label">Neighborhood</label>
+                <select class="form-select" id="Neighborhood" name="Neighborhood" required>
+                    <option value="" disabled selected>Select...</option>
+                    <option value="CollgCr">College Creek</option>
+                    <option value="Veenker">Veenker</option>
+                    <option value="Crawfor">Crawford</option>
+                    <option value="NoRidge">Northridge</option>
+                    <option value="Mitchel">Mitchell</option>
+                    <option value="Somerst">Somerset</option>
+                    <option value="Other">Other...</option>
+                </select>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label for="HouseStyle" class="form-label">House Style</label>
+                <select class="form-select" id="HouseStyle" name="HouseStyle" required>
+                    <option value="" disabled selected>Select...</option>
+                    <option value="1Story">1 Story</option>
+                    <option value="2Story">2 Story</option>
+                    <option value="1.5Fin">1.5 Story (Finished)</option>
+                    <option value="SLvl">Split Level</option>
+                    <option value="SFoyer">Split Foyer</option>
+                </select>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label for="ExterQual" class="form-label">Exterior Quality</label>
+                <select class="form-select" id="ExterQual" name="ExterQual" required>
+                    <option value="" disabled selected>Select...</option>
+                    <option value="Ex">Excellent</option>
+                    <option value="Gd">Good</option>
+                    <option value="TA">Average/Typical</option>
+                    <option value="Fa">Fair</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="row m-2 mt-4">
+            <button type="submit" class="btn btn-primary btn-predict">Predict Price</button>
+        </div>
+    </form>
+
+    <!-- Display the prediction if available -->
+    {% if prediction %}
+    <div class="prediction-result">
+        <h2>Predicted Value: <strong class="text-success">{{ prediction }}</strong></h2>
+    </div>
+    {% endif %}
+    
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
